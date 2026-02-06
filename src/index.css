@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1d1d1b;
+  --card: #ffffff;
+  --card-foreground: #1d1d1b;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1b;
+  --primary: #1d1d1b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #1d1d1b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #1d1d1b;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #1d1d1b;
+  --chart-1: #e76e50;
+  --chart-2: #2a9d8f;
+  --chart-3: #264653;
+  --chart-4: #e9c46a;
+  --chart-5: #f4a261;
+  --radius: 0.625rem;
+  --sidebar: #f8f9fa;
+  --sidebar-foreground: #1d1d1b;
+  --sidebar-primary: #1d1d1b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #1d1d1b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #1d1d1b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Montserrat", sans-serif;
+  }
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+/* FullCalendar Custom Styles for HBYS */
+.fc {
+  --fc-border-color: #e2e8f0;
+  --fc-page-bg-color: #ffffff;
+  --fc-neutral-bg-color: #f8fafc;
+  --fc-today-bg-color: #f0f9ff;
+  --fc-now-indicator-color: #3b82f6;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Header styling */
+.fc .fc-col-header-cell {
+  background-color: #f8fafc;
+  padding: 12px 8px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.fc .fc-col-header-cell-cushion {
+  color: #475569;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px;
+}
+
+/* Time grid styling */
+.fc .fc-timegrid-slot {
+  height: 48px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.fc .fc-timegrid-slot-minor {
+  border-top-style: dotted;
+  border-top-color: #f1f5f9;
+}
+
+.fc .fc-timegrid-slot-label {
+  vertical-align: top;
+  padding-top: 4px;
+}
+
+.fc .fc-timegrid-slot-label-cushion {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Today column highlight */
+.fc .fc-day-today {
+  background-color: #fafbff !important;
+}
+
+.fc .fc-col-header-cell.fc-day-today {
+  background-color: #eff6ff !important;
+}
+
+.fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion {
+  color: #1e40af;
+  font-weight: 700;
+}
+
+/* Now indicator */
+.fc .fc-timegrid-now-indicator-line {
+  border-color: #3b82f6;
+  border-width: 2px;
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+  border-color: #3b82f6;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+/* Event styling */
+.fc-event {
+  border-radius: 6px !important;
+  border-width: 2px !important;
+  border-left-width: 4px !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.fc-event:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.fc-event-main {
+  padding: 2px 4px;
+}
+
+/* Time grid events */
+.fc-timegrid-event {
+  border-radius: 6px !important;
+}
+
+.fc-timegrid-event .fc-event-main {
+  padding: 4px 6px;
+}
+
+/* Day grid (month view) events */
+.fc-daygrid-event {
+  margin: 1px 2px;
+}
+
+.fc-daygrid-event-dot {
+  display: none;
+}
+
+/* List view styling */
+.fc-list {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fc-list-day-cushion {
+  background-color: #f8fafc !important;
+  padding: 12px 16px !important;
+}
+
+.fc-list-day-text,
+.fc-list-day-side-text {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.fc-list-event {
+  cursor: pointer;
+}
+
+.fc-list-event:hover td {
+  background-color: #f8fafc;
+}
+
+.fc-list-event-time {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  width: 100px;
+}
+
+.fc-list-event-title {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* Business hours */
+.fc-non-business {
+  background-color: #fafafa !important;
+}
+
+/* Selection */
+.fc-highlight {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  border: 2px dashed #3b82f6 !important;
+}
+
+/* Day number in month view */
+.fc .fc-daygrid-day-number {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px;
+}
+
+.fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px;
+}
+
+/* More link */
+.fc .fc-daygrid-more-link {
+  color: #3b82f6;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Weekend styling */
+.fc .fc-day-sat,
+.fc .fc-day-sun {
+  background-color: #fafafa;
+}
+
+/* Scrollbar styling */
+.fc-scroller::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.fc-scroller::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
